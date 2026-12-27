@@ -2,7 +2,7 @@
   "name": "back-end",
   "version": "1.0.0",
   "description": "This is the mission_5 in SigmaSchool with back and front-end",
-  "license": "ISC",
+  "license": "MIT",
   "author": "muayad_elamin",
   "type": "commonjs",
   "main": "server.js",
