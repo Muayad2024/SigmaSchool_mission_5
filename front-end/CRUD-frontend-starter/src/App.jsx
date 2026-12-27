@@ -35,7 +35,6 @@ function Recipes() {
 
   function getCategoryName(id) {
     const category = categories.find((c) => c.id === id);
-    // Your categories table uses "categorie" as the column name
     return category ? category.categorie : "Unknown";
   }
 
@@ -67,6 +66,25 @@ function AddRecipe() {
   const [authorId, setAuthorId] = useState("");
   const [categoryId, setCategoryId] = useState("");
 
+  const [users, setUsers] = useState([]);
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+    fetch(API.users)
+      .then((res) => res.json())
+      .then((data) => {
+        setUsers(data);
+        if (data.length > 0) setAuthorId(String(data[0].id));
+      });
+
+    fetch(API.categories)
+      .then((res) => res.json())
+      .then((data) => {
+        setCategories(data);
+        if (data.length > 0) setCategoryId(String(data[0].id));
+      });
+  }, []);
+
   async function handleSubmit(event) {
     event.preventDefault();
 
@@ -87,8 +105,8 @@ function AddRecipe() {
     setName("");
     setIngredients("");
     setInstructions("");
-    setAuthorId("");
-    setCategoryId("");
+    if (users.length > 0) setAuthorId(String(users[0].id));
+    if (categories.length > 0) setCategoryId(String(categories[0].id));
 
     alert("Recipe added!");
   }
@@ -116,17 +134,27 @@ function AddRecipe() {
           onChange={(event) => setInstructions(event.target.value)}
         />
 
-        <input
-          placeholder="Author ID"
+        <select
           value={authorId}
           onChange={(event) => setAuthorId(event.target.value)}
-        />
+        >
+          {users.map((user) => (
+            <option key={user.id} value={user.id}>
+              {user.username}
+            </option>
+          ))}
+        </select>
 
-        <input
-          placeholder="Category ID"
+        <select
           value={categoryId}
           onChange={(event) => setCategoryId(event.target.value)}
-        />
+        >
+          {categories.map((category) => (
+            <option key={category.id} value={category.id}>
+              {category.categorie}
+            </option>
+          ))}
+        </select>
 
         <button type="submit">Add Recipe</button>
       </form>
