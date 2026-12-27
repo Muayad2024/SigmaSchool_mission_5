@@ -5,7 +5,7 @@ A full-stack CRUD application with a React (Vite) frontend and an Express/Postgr
 ## Live Deployment
 
 - **Backend API:** https://sigmaschoolmission5-production.up.railway.app
-- **Frontend:** `https://your-frontend-domain.up.railway.app` *(replace with your actual frontend Railway URL)*
+- **Frontend:** https://athletic-imagination-production-77191ec1.up.railway.app/
 - **Database:** Supabase (PostgreSQL)
 
 ---
