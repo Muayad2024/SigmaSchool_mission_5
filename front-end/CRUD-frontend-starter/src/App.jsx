@@ -13,12 +13,31 @@ const API = {
 
 function Recipes() {
   const [recipes, setRecipes] = useState([]);
+  const [users, setUsers] = useState([]);
+  const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    fetch(API.recipes)
-      .then((response) => response.json())
-      .then((data) => setRecipes(data));
+    Promise.all([
+      fetch(API.recipes).then((res) => res.json()),
+      fetch(API.users).then((res) => res.json()),
+      fetch(API.categories).then((res) => res.json()),
+    ]).then(([recipesData, usersData, categoriesData]) => {
+      setRecipes(recipesData);
+      setUsers(usersData);
+      setCategories(categoriesData);
+    });
   }, []);
+
+  function getAuthorName(id) {
+    const user = users.find((u) => u.id === id);
+    return user ? user.username : "Unknown";
+  }
+
+  function getCategoryName(id) {
+    const category = categories.find((c) => c.id === id);
+    // Your categories table uses "categorie" as the column name
+    return category ? category.categorie : "Unknown";
+  }
 
   return (
     <section>
@@ -32,7 +51,8 @@ function Recipes() {
           <p>{recipe.ingredients}</p>
           <p>{recipe.instructions}</p>
           <small>
-            Author ID: {recipe.author_id} | Category ID: {recipe.category_id}
+            Author: {getAuthorName(recipe.author_id)} | Category:{" "}
+            {getCategoryName(recipe.category_id)}
           </small>
         </article>
       ))}
@@ -129,7 +149,7 @@ function Users() {
 
       {users.map((user) => (
         <p key={user.id}>
-          <strong>ID: {user.id}</strong> — {user.username} - {user.email}
+          {user.username} - {user.email}
         </p>
       ))}
     </section>
@@ -207,9 +227,7 @@ function Categories() {
       <h2>Categories</h2>
 
       {categories.map((category) => (
-        <p key={category.id}>
-          <strong>ID: {category.id}</strong> — {category.categorie}
-        </p>
+        <p key={category.id}>{category.categorie}</p>
       ))}
     </section>
   );
