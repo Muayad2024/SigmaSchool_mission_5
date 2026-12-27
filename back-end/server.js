@@ -96,7 +96,7 @@ app.post("/users/add_new", async (req, res) => {
   }
 });
 
-// Route: GET all categories (fixed trailing space)
+// Route: GET all categories
 app.get("/categories", async (req, res) => {
   try {
     const result = await pool.query("SELECT * FROM categories");

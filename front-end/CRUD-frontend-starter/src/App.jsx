@@ -4,8 +4,10 @@ import "./App.css";
 const API = {
   recipes: "https://sigmaschoolmission5-production.up.railway.app/recipes",
   createRecipe: "https://sigmaschoolmission5-production.up.railway.app/recipes/add_new",
+
   users: "https://sigmaschoolmission5-production.up.railway.app/users",
   createUser: "https://sigmaschoolmission5-production.up.railway.app/users/add_new",
+
   categories: "https://sigmaschoolmission5-production.up.railway.app/categories",
 };
 
@@ -24,7 +26,9 @@ function Recipes() {
 
       {recipes.map((recipe) => (
         <article key={recipe.id}>
-          <h3>{recipe.name}</h3>
+          <h3>
+            #{recipe.id} — {recipe.name}
+          </h3>
           <p>{recipe.ingredients}</p>
           <p>{recipe.instructions}</p>
           <small>
@@ -125,7 +129,7 @@ function Users() {
 
       {users.map((user) => (
         <p key={user.id}>
-          {user.username} - {user.email}
+          <strong>ID: {user.id}</strong> — {user.username} - {user.email}
         </p>
       ))}
     </section>
@@ -203,7 +207,9 @@ function Categories() {
       <h2>Categories</h2>
 
       {categories.map((category) => (
-        <p key={category.id}>{category.name}</p>
+        <p key={category.id}>
+          <strong>ID: {category.id}</strong> — {category.categorie}
+        </p>
       ))}
     </section>
   );
