@@ -2,13 +2,11 @@ import { useEffect, useState } from "react";
 import "./App.css";
 
 const API = {
-  recipes: "http://localhost:3000/recipes",
-  createRecipe: "http://localhost:3000/recipes/add_new",
-
-  users: "http://localhost:3000/users",
-  createUser: "http://localhost:3000/users/add_new",
-
-  categories: "http://localhost:3000/categories",
+  recipes: "https://sigmaschoolmission5-production.up.railway.app/recipes",
+  createRecipe: "https://sigmaschoolmission5-production.up.railway.app/recipes/add_new",
+  users: "https://sigmaschoolmission5-production.up.railway.app/users",
+  createUser: "https://sigmaschoolmission5-production.up.railway.app/users/add_new",
+  categories: "https://sigmaschoolmission5-production.up.railway.app/categories",
 };
 
 function Recipes() {
