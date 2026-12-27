@@ -1,3 +1,1 @@
-# CRUD frontend starter
-You may use this for any backend focused project. You can modify this in anyway you like
-You must style it
+# See The README for the Root file https://github.com/Muayad2024/SigmaSchool_mission_5/blob/main/README.md
