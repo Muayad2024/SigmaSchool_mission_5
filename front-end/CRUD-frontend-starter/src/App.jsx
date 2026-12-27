@@ -1,0 +1,231 @@
+import { useEffect, useState } from "react";
+import "./App.css";
+
+const API = {
+  recipes: "http://localhost:3000/recipes",
+  createRecipe: "http://localhost:3000/recipes/add_new",
+
+  users: "http://localhost:3000/users",
+  createUser: "http://localhost:3000/users/add_new",
+
+  categories: "http://localhost:3000/categories",
+};
+
+function Recipes() {
+  const [recipes, setRecipes] = useState([]);
+
+  useEffect(() => {
+    fetch(API.recipes)
+      .then((response) => response.json())
+      .then((data) => setRecipes(data));
+  }, []);
+
+  return (
+    <section>
+      <h2>Recipes</h2>
+
+      {recipes.map((recipe) => (
+        <article key={recipe.id}>
+          <h3>{recipe.name}</h3>
+          <p>{recipe.ingredients}</p>
+          <p>{recipe.instructions}</p>
+          <small>
+            Author ID: {recipe.author_id} | Category ID: {recipe.category_id}
+          </small>
+        </article>
+      ))}
+    </section>
+  );
+}
+
+function AddRecipe() {
+  const [name, setName] = useState("");
+  const [ingredients, setIngredients] = useState("");
+  const [instructions, setInstructions] = useState("");
+  const [authorId, setAuthorId] = useState("");
+  const [categoryId, setCategoryId] = useState("");
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    await fetch(API.createRecipe, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name,
+        ingredients,
+        instructions,
+        author_id: Number(authorId),
+        category_id: Number(categoryId),
+      }),
+    });
+
+    setName("");
+    setIngredients("");
+    setInstructions("");
+    setAuthorId("");
+    setCategoryId("");
+
+    alert("Recipe added!");
+  }
+
+  return (
+    <section>
+      <h2>Add Recipe</h2>
+
+      <form onSubmit={handleSubmit}>
+        <input
+          placeholder="Recipe name"
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+        />
+
+        <textarea
+          placeholder="Ingredients"
+          value={ingredients}
+          onChange={(event) => setIngredients(event.target.value)}
+        />
+
+        <textarea
+          placeholder="Instructions"
+          value={instructions}
+          onChange={(event) => setInstructions(event.target.value)}
+        />
+
+        <input
+          placeholder="Author ID"
+          value={authorId}
+          onChange={(event) => setAuthorId(event.target.value)}
+        />
+
+        <input
+          placeholder="Category ID"
+          value={categoryId}
+          onChange={(event) => setCategoryId(event.target.value)}
+        />
+
+        <button type="submit">Add Recipe</button>
+      </form>
+    </section>
+  );
+}
+
+function Users() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    fetch(API.users)
+      .then((response) => response.json())
+      .then((data) => setUsers(data));
+  }, []);
+
+  return (
+    <section>
+      <h2>Users</h2>
+
+      {users.map((user) => (
+        <p key={user.id}>
+          {user.username} - {user.email}
+        </p>
+      ))}
+    </section>
+  );
+}
+
+function AddUser() {
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    await fetch(API.createUser, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        username,
+        email,
+        password,
+      }),
+    });
+
+    setUsername("");
+    setEmail("");
+    setPassword("");
+
+    alert("User added!");
+  }
+
+  return (
+    <section>
+      <h2>Add User</h2>
+
+      <form onSubmit={handleSubmit}>
+        <input
+          placeholder="Username"
+          value={username}
+          onChange={(event) => setUsername(event.target.value)}
+        />
+
+        <input
+          placeholder="Email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+        />
+
+        <input
+          placeholder="Password"
+          type="password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+        />
+
+        <button type="submit">Add User</button>
+      </form>
+    </section>
+  );
+}
+
+function Categories() {
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+    fetch(API.categories)
+      .then((response) => response.json())
+      .then((data) => setCategories(data));
+  }, []);
+
+  return (
+    <section>
+      <h2>Categories</h2>
+
+      {categories.map((category) => (
+        <p key={category.id}>{category.name}</p>
+      ))}
+    </section>
+  );
+}
+
+function App() {
+  return (
+    <main>
+      <h1>KitchenBase</h1>
+      <p>A simple recipe collection.</p>
+
+      <Recipes />
+      <AddRecipe />
+
+      <Users />
+      <AddUser />
+
+      <Categories />
+    </main>
+  );
+}
+
+export default App;
