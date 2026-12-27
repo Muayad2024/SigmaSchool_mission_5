@@ -1,4 +1,4 @@
-# This is the sigmaSchool mission 5 project hello hello
+# This is the sigmaSchool mission 5 project
 
 ## API Features
 
