@@ -264,8 +264,13 @@ function Categories() {
 function App() {
   return (
     <main>
-      <h1>KitchenBase</h1>
-      <p>A simple recipe collection.</p>
+      <header className="hero">
+        
+        <h1>
+          Kitchen<span>Base</span>
+        </h1>
+        <p>A simple, modern recipe collection</p>
+      </header>
 
       <Recipes />
       <AddRecipe />

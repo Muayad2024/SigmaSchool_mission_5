@@ -13,15 +13,11 @@ const pool = new Pool({
 app.use(cors());
 app.use(express.json());
 
-// The Routes will start here
-//----------------------------
-
 app.get("/db-check", async (req, res) => {
   const result = await pool.query("SELECT NOW()");
   res.json(result.rows[0]);
 });
 
-// Route: GET all recipes
 app.get("/recipes", async (req, res) => {
   try {
     const result = await pool.query("SELECT * FROM recipes");
@@ -32,7 +28,6 @@ app.get("/recipes", async (req, res) => {
   }
 });
 
-// Route: GET recipe by ID
 app.get("/recipe/:id", async (req, res) => {
   const { id } = req.params;
   try {
@@ -47,7 +42,6 @@ app.get("/recipe/:id", async (req, res) => {
   }
 });
 
-// Route: POST new recipe
 app.post("/recipes/add_new", async (req, res) => {
   const { name, ingredients, author_id, category_id, instructions } = req.body;
 
@@ -66,7 +60,6 @@ app.post("/recipes/add_new", async (req, res) => {
   }
 });
 
-// Route: GET all users
 app.get("/users", async (req, res) => {
   try {
     const result = await pool.query("SELECT * FROM users");
@@ -77,7 +70,6 @@ app.get("/users", async (req, res) => {
   }
 });
 
-// Route: POST add new user
 app.post("/users/add_new", async (req, res) => {
   const { username, email, password } = req.body;
 
@@ -96,7 +88,6 @@ app.post("/users/add_new", async (req, res) => {
   }
 });
 
-// Route: GET all categories
 app.get("/categories", async (req, res) => {
   try {
     const result = await pool.query("SELECT * FROM categories");
@@ -107,7 +98,6 @@ app.get("/categories", async (req, res) => {
   }
 });
 
-// Global catch-all middleware
 app.use((req, res) => {
   res.status(404).json({ error: "Route not found" });
 });
