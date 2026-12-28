@@ -13,4 +13,4 @@ A full-stack CRUD application with a React (Vite) frontend and an Express/Postgr
 ## API Features
 
 ### Base URL
-![alt text]({C1D4975C-8FFA-4A47-85F3-1AF9508FEBC5}.png)
+![alt text]({DC892611-B35D-4F82-855D-8D42CE7C787B}.png)
